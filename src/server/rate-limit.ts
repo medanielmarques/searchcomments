@@ -11,7 +11,8 @@ const hits = new Map<string, { count: number; resetAt: number }>()
  * single client from burning the YouTube quota without needing a database.
  */
 export function rateLimit(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+  // Set by Netlify, so clients can't fake it. Absent in local development.
+  const ip = request.headers.get("x-nf-client-connection-ip")
   if (!ip) return
 
   const now = Date.now()

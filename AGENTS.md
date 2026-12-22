@@ -26,7 +26,8 @@ fewer dependencies. See `README.md` for setup and the API routes.
 - Colors are tokens in `src/app/globals.css`. Yellow (`mark`) is only for matched text and
   the brand highlight. Check light, dark and mobile.
 - No database until a feature needs one. See `docs/roadmap.md`.
-- Pushing to `main` deploys to production.
+- Netlify deploys every push to `main` to https://search-comments.netlify.app. `.nvmrc` sets
+  its Node version.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

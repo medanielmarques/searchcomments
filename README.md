@@ -2,6 +2,8 @@
 
 Paste a YouTube link and search through the video's comments. No sign-in.
 
+**[search-comments.netlify.app](https://search-comments.netlify.app)**
+
 - Works with regular links, Shorts, live streams, embeds and `youtu.be`
 - Highlights matches, ignoring case and accents
 - Opens replies in place

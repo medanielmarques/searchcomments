@@ -58,24 +58,18 @@ Reler essas regras antes de persistir comentários.
 
 **Escolha: Turso**, se a necessidade for só guardar dados. Supabase se precisar de login.
 
-### Manter acordado com cron da Vercel
+### Manter acordado com cron
 
-O plano Hobby aceita cron uma vez por dia. Usar **diário**, não a cada 6 dias: a Supabase
-fala em "algumas requisições por dia" e não garante que isso evite a pausa. Um alerta
+O app está no Netlify, que tem [Scheduled Functions](https://docs.netlify.com/build/functions/scheduled-functions/).
+Usar **diário**, não a cada 6 dias: a Supabase fala em "algumas requisições por dia" e não
+garante que isso evite a pausa. A função precisa fazer uma consulta real ao banco. Um alerta
 diário já serviria de keep-alive.
-
-```json
-{ "crons": [{ "path": "/api/cron", "schedule": "0 12 * * *" }] }
-```
-
-Proteger a rota com `CRON_SECRET` e fazer uma consulta real ao banco.
 
 ### Fontes
 
 - [Turso: arquivamento por inatividade](https://docs.turso.tech/cli/group/unarchive)
 - [Turso: preços](https://turso.tech/pricing)
 - [Supabase: pausa de projetos](https://supabase.com/docs/guides/platform/free-project-pausing)
-- [Vercel: limites de cron](https://vercel.com/docs/cron-jobs/usage-and-pricing)
 - [YouTube: custo de cota](https://developers.google.com/youtube/v3/determine_quota_cost)
 - [YouTube: commentThreads.list](https://developers.google.com/youtube/v3/docs/commentThreads/list)
 - [TikTok: Research API](https://developers.tiktok.com/docs/en/about-research-api)
