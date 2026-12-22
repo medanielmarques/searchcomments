@@ -1,0 +1,9 @@
+/** @type {import("prettier").Config} */
+const config = {
+  semi: false,
+  trailingComma: "all",
+  plugins: ["prettier-plugin-tailwindcss"],
+  tailwindStylesheet: "./src/app/globals.css",
+}
+
+export default config

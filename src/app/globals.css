@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --color-mark: var(--mark);
+  --color-mark-ink: var(--mark-ink);
+}
+
+:root {
+  color-scheme: light;
+  scrollbar-gutter: stable;
+  --canvas: oklch(0.984 0.002 260);
+  --surface: oklch(1 0 0);
+  --ink: oklch(0.21 0.012 265);
+  --muted: oklch(0.5 0.012 265);
+  --line: oklch(0.91 0.005 265);
+  --danger: oklch(0.52 0.18 27);
+  /* The highlighter is the only accent. Keep it for matches and the logo. */
+  --mark: oklch(0.91 0.17 102);
+  --mark-ink: oklch(0.21 0.012 265);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: oklch(0.17 0.008 265);
+  --surface: oklch(0.215 0.009 265);
+  --ink: oklch(0.94 0.004 265);
+  --muted: oklch(0.7 0.01 265);
+  --line: oklch(0.29 0.01 265);
+  --danger: oklch(0.74 0.14 25);
+  --mark: oklch(0.86 0.16 98);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  mark {
+    @apply rounded-[3px] bg-mark box-decoration-clone px-0.5 text-mark-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

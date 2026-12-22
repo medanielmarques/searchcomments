@@ -1,22 +1,29 @@
-import { ToggleThemeButton } from "@/components/theme-provider"
+"use client"
 
-export function Header() {
+import { Moon, Sun } from "lucide-react"
+import { useTheme } from "next-themes"
+
+export function Header({ onHome }: { onHome: () => void }) {
+  const { resolvedTheme, setTheme } = useTheme()
+
   return (
-    <header className="flex items-center justify-center">
-      <div className="flex w-full max-w-2xl items-center justify-between gap-4 px-2 py-2 sm:gap-0 sm:px-0">
-        <Logo />
-        <ToggleThemeButton />
-      </div>
+    <header className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between px-4 sm:px-6">
+      <button
+        type="button"
+        onClick={onHome}
+        className="rounded-md text-[15px] font-semibold tracking-tight"
+      >
+        search<mark className="ml-0.5">comments</mark>
+      </button>
+      <button
+        type="button"
+        aria-label="Switch between light and dark theme"
+        onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+        className="-mr-2.5 grid size-10 place-items-center rounded-full text-muted transition-colors hover:text-ink"
+      >
+        <Moon className="size-[18px] dark:hidden" />
+        <Sun className="hidden size-[18px] dark:block" />
+      </button>
     </header>
-  )
-}
-
-function Logo() {
-  return (
-    <p className="font-bold sm:text-2xl">
-      <span className="mx-[2px] rounded-md bg-accent-foreground px-1 text-muted sm:px-2">
-        searchcomments.com
-      </span>
-    </p>
   )
 }
